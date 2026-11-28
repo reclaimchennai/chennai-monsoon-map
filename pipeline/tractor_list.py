@@ -21,6 +21,12 @@ FIX = {  # sno: {field: value}  -- read by eye from the screenshot
     418: {'tractor': 'TN 16 Z 0003', 'driver': 'VIJAYARAJ'}, 420: {'driver': 'VIJAY'},
     456: {'tractor': 'TN 15 9513'}, 460: {'driver': 'SIVARAJ'}, 365: {'tractor': 'TN 65 Z 0239'}, 367: {'tractor': 'TN 32 Q 4295'},
     373: {'tractor': 'TN 50 AY 3360'}, 428: {'tractor': 'TN 32 AT 5368'}, 495: {'zone': 15}, 422: {'div': 179}, 506: {'tractor': 'TN 25 6203'},
+    25: {'tractor': 'TN 47 J 3403'}, 59: {'driver': 'VIJAY'}, 65: {'driver': 'SENTHAMARAI'},
+    105: {'driver': 'ANNADHURAI'}, 169: {'driver': 'VIJAYAKUMAR'}, 171: {'driver': 'VIJAYAKUMAR'},
+    176: {'tractor': 'TN 57 C 5760 / TN 31 AF 2356'}, 249: {'driver': 'VIJI'}, 285: {'driver': 'VIJI'},
+    349: {'driver': 'THAMARAI KANNAN'}, 425: {'location': 'KAMARAJ NAGAR 2ND EAST STREET'},
+    426: {'location': 'KAMARAJ NAGAR 2ND EAST STREET'}, 435: {'location': 'KAMARAJ STREET OMR'},
+    449: {'driver': 'RAJADURAI'}, 461: {'location': 'KAMARAJ STREET OMR'}, 502: {'driver': 'RAJADURAI'},
 }
 DIV_FIX = {335: 143, 336: 143, 337: 143, 338: 144, 339: 145, 340: 145, 341: 145, 342: 145, 343: 145, 344: 146,
            345: 147, 346: 148, 347: 151, 348: 153, 349: 154, 350: 155, 351: 150, 352: 153, 353: 150, 354: 151,
@@ -79,6 +85,7 @@ for n in range(11, 21):
         rec['note'] = '; '.join(notes)
         rec['location'] = re.sub(r'RA[I!]\b', 'RAJ', ' '.join(rec['location'].split()))
         rec['driver'] = re.sub(r'RA[I!]\b', 'RAJ', rec['driver'])
+        rec.update(FIX.get(sno, {}))
         rows.append(rec)
 rows.sort(key=lambda r: r['sno'])
 F = ['sno', 'tractor', 'driver', 'phones', 'location', 'zone', 'div', 'note']
